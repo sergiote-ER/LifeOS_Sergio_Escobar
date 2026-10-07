@@ -20,6 +20,6 @@
 | | | F16 | Modificar información personal |
 | | | F17 | Eliminar información personal |
 | N5 | Consultar toda la información | F18 | Visualizar un resumen de la situación del usuario |
-| N6 | Mantener la información registrada | F18 | Guardar los datos de la aplicación |
-| | | F19 | Recuperar los datos al volver a abrir la aplicación |
-| N7 | Centralizar la organización personal | F20 | Acceder a las distintas funcionalidades desde una única aplicación |
+| N6 | Mantener la información registrada | F19 | Guardar los datos de la aplicación |
+| | | F20 | Recuperar los datos al volver a abrir la aplicación |
+| N7 | Centralizar la organización personal | F21 | Acceder a las distintas funcionalidades desde una única aplicación |
