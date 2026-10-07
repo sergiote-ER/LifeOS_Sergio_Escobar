@@ -1,4 +1,4 @@
-# Incertidumbres del proyecto
+# Incertidumbres - LifeOS
 
 El objetivo de este documento es identificar la información que se conoce sobre el proyecto LifeOS, que se desconoce, así como las preguntas que se deben hacer determinar la información necesaria antes de comenzar a trabajar en el proyecto.
 

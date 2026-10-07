@@ -1,4 +1,4 @@
-# Briefing del proyecto
+# Briefing - LifeOS
 
 ## 1. Contexto del proyecto
 
