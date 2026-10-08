@@ -23,3 +23,6 @@
 | N6 | Mantener la información registrada | F19 | Guardar los datos de la aplicación |
 | | | F20 | Recuperar los datos al volver a abrir la aplicación |
 | N7 | Centralizar la organización personal | F21 | Acceder a las distintas funcionalidades desde una única aplicación |
+| N8 | Interactuar con la aplicación web mediante una interfaz | F22 | Acceder a las funcionalidades desde una interfaz |
+| | | F23 | Consultar información registrada mediante la interfaz |
+| | | F24 | Realizar las acciones disponibles mediante la interfaz |
