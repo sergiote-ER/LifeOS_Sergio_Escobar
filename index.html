@@ -9,84 +9,45 @@
 </head>
 
 <body>
-
-    <h1>LifeOS - Sergio Escobar</h1>
-    <p>Bienvenido a LifeOS, un sistema de gestión de tareas para la vida!</p>
-    <button id="btnAbrirFormTareas">prueba</button>
-    <dialog id="modalTarea">
-        <section>
-            <br>
-            <form action="" class="formularioCrearTareas">
-                <h2>Crear tareas</h2>
-                <div>
-                    <label for="nombre">Nombre de la tarea:</label>
-                    <input type="text" id="nombre" name="nombre" required>
-                </div>
-                <div>
-                    <label for="fecha">Fecha de vencimiento:</label>
-                    <input type="date" id="fecha" name="fecha" required>
-                </div>
-                <div>
-                    <label for="prioridad">Prioridad</label>
-                    <select id="prioridad" name="prioridad" required>
-                        <option value="" selected disabled>-- Selecciona una --</option>
-                        <option value="3">Baja</option>
-                        <option value="2">Media</option>
-                        <option value="1">Alta</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="descripcion">Descripción de la tarea:</label>
-                    <textarea id="descripcion" name="descripcion" required></textarea>
-                </div>
-                <div>
-                    <input type="submit" value="Crear Tarea" class="botones" />
-                </div>
-                <div>
-                    <input type="submit" value="Cancelar" class="botones">
-                </div>
-            </form>
-        </section>
-    </dialog>
-
-    <section>
-        <br>
-        <h2>Tareas</h2>
-        <div class="contenedor-tareas">
-            <div class="tarea">
-                <h3 class="titulo-tarea">Tarea 1</h3>
-                <p>Fecha de vencimiento: 2022-01-01</p>
-                <p>Prioridad: <span id="prioridadAlta">Alta</span></p>
-                <p>Descripción: Tarea de prueba</p>
-                <div class="botones">
-                    <button class="botonEditar">Editar</button>
-                    <button class="botonElimnar">Eliminar</button>
-                </div>
+    <header>
+        <nav>
+            <h1>Life <span class="logoOS">OS</span></h1>
+            <div class="perfil-usuario">
+                    <img src="https://via.placeholder.com/60" alt="Imagen de perfil">
+                <p>Nombre de usuario</p>
             </div>
-            <div class="tarea">
-                <h3>Tarea 2</h3>
-                <p>Fecha de vencimiento: 2022-02-01</p>
-                <p>Prioridad: <span id="prioridadMedia">Media</span></p>
-                <p>Descripción: Tarea de prueba</p>
-                <div class="botones">
-                    <button class="botonEditar">Editar</button>
-                    <button class="botonElimnar">Eliminar</button>
-                </div>
-            </div>
-            <div class="tarea">
-                <h3>Tarea 2</h3>
-                <p>Fecha de vencimiento: 2022-02-01</p>
-                <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
-                <p>Descripción: Tarea de prueba</p>
-                <div class="botones">
-                    <button class="botonEditar">Editar</button>
-                    <button class="botonElimnar">Eliminar</button>
-                </div>
-                <meter value="50" min="0" max="100" low="33" high="66" optimum="80" tabindex="0"></meter>
-            </div>
-        </div>
-    </section>
+            <ul>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-home"></i>
+                        <span>HOME</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./html/tareas.html">
+                        <i class="fa-solid fa-home"></i>
+                        <span>Tareas</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./html/planes.html">
+                        <i class="fa-solid fa-home"></i>
+                        <span>Planes</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="./html/gastos.html">
+                        <i class="fa-solid fa-home"></i>
+                        <span>Gastos</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    <main>
 
+    </main>
+    <footer></footer>
 </body>
 <script type="module" src="src/main.js"></script>
 

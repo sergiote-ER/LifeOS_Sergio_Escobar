@@ -2,18 +2,128 @@
   --color-fondo: #ffffff;
   --color-fondo-menu: #f2f2f2;
   --color-texto: #1d1826;
+  --color-texto-botones: #ffffff;
   --color-principal: #ab51f5;
   --color-principal-hover: #9c27ea;
+  --color-botones: #ab51f5;
+  --color-botones-hover: #9c27ea;
   --color-botones-eliminar: #f44336;
   --color-botones-eliminar-hover: #d32f2f;
+  --gap: 15px;
 }
 
 * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
   background-color: var(--color-fondo);
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  flex-wrap: wrap;
+}
+
+header {
+  background-color: var(--color-fondo-menu);
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  width: 100%;
+  max-width: 300px;
+  height: 100vh;
+  padding: 40px 20px;
+  position: sticky;
+  top: 0;
+}
+
+header nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 0;
+}
+
+header nav ul li {
+  font-weight: bold;
+  list-style: none;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.021);
+}
+
+header nav ul li a {
+  background-color: var(--color-fondo);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-texto);
+  padding: 12px;
+}
+
+header nav ul li a:hover {
+  background-color: var(--color-principal);
+  color: white;
+}
+
+header nav .logoOS {
+  color: var(--color-principal);
+}
+
+.perfil-usuario {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 0px;
+}
+
+.perfil-usuario img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--color-fondo);
+}
+
+.perfil-usuario p {
+  margin: 0;
+  font-weight: bold;
+  color: var(--color-texto);
+  font-size: 1.1rem;
+}
+
+main {
+  padding: 20px;
+  /* width: calc(100% - 300px); */
+  flex: 1;
+  height: 100vh;
+  overflow: hidden;
+  overflow-y: scroll;
+}
+
+.progresoTareas {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.bar {
+  width: 100%;
+  border: solid 1px rgba(128, 128, 128, 0.403);
+  padding: 5px;
+  border-radius: 50px;
+}
+
+.barFill {
+  width: 50%;
+  background: var(--color-principal);
+  border-radius: 50px;
+  height: 10px;
 }
 
 dialog {
@@ -56,7 +166,7 @@ dialog::backdrop {
 .formularioCrearTareas textarea {
   width: 100%;
   height: 100px;
-  background-color: #fff;
+  background-color: var(--color-fondo);
   display: block;
   width: 100%;
   padding: 10px;
@@ -89,7 +199,7 @@ dialog::backdrop {
 .formularioCrearTareas input[type="submit"] {
   width: 100%;
   background-color: var(--color-principal);
-  color: white;
+  color: var(--color-fondo);
   padding: 10px;
   border: none;
   border-radius: 5px;
@@ -106,9 +216,10 @@ dialog::backdrop {
   flex-wrap: wrap;
   justify-content: space-evenly;
 }
+
 .tarea {
   width: 300px;
-  background-color: white;
+  background-color: var(--color-fondo);
   margin-bottom: 20px;
   padding: 20px;
   border: 1px solid #ccc;
@@ -121,8 +232,8 @@ dialog::backdrop {
 }
 
 .botonEditar {
-  background-color: var(--color-principal);
-  color: white;
+  background-color: var(--color-botones);
+  color: var(--color-texto-botones);
   padding: 10px;
   width: 100%;
   border: none;
@@ -132,12 +243,12 @@ dialog::backdrop {
 }
 
 .botonEditar:hover {
-  background-color: var(--color-principal-hover);
+  background-color: var(--color-botones-hover);
 }
 
 .botonElimnar {
   background-color: var(--color-botones-eliminar);
-  color: white;
+  color: var(--color-texto-botones);
   padding: 10px;
   width: 100%;
   border: none;
@@ -149,89 +260,3 @@ dialog::backdrop {
 .botonElimnar:hover {
   background-color: var(--color-botones-eliminar-hover);
 }
-
-meter {
-  width: 100%;
-  height: 20px;
-}
-
-meter::-webkit-meter-bar {
-  background: #ccc;
-  border-radius: 5px;
-}
-meter::-webkit-meter-optimum-value {
-  background: #28a745;
-}
-
-meter::-webkit-meter-suboptimum-value {
-  background: #ffc107;
-}
-
-meter::-webkit-meter-even-less-good-value {
-  background: #dc3545;
-}
-
-/* 
-:root {
-  --color-fondo: #121212;
-  --color-texto: #e0e0e0;
-  --color-botones: #ab51f5;
-  --color-botones-hover: #9c27ea;
-}
-
-* {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-}
-
-.formularioCrearTareas {
-  background-color: #1e1e1e;
-  width: 50%;
-  margin: auto;
-  padding: 50px;
-  border: 1px solid #333;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-}
-
-.formularioCrearTareas label {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--color-texto);
-}
-
-.formularioCrearTareas input,
-.formularioCrearTareas select {
-  background-color: #2c2c2c;
-  color: #fff;
-  display: block;
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 20px;
-  border: 1px solid #444;
-  border-radius: 5px;
-}
-
-.formularioCrearTareas input::placeholder {
-  color: #888;
-}
-
-.formularioCrearTareas input[type="submit"] {
-  width: 100%;
-  background-color: var(--color-botones);
-  color: white;
-  padding: 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.formularioCrearTareas input[type="submit"]:hover {
-  background-color: var(--color-botones-hover);
-}
-*/
