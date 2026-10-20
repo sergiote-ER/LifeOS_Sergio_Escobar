@@ -2,13 +2,20 @@
 const modal = document.querySelector("#modalTarea");
 const btnAbrirFormTareas = document.querySelector("#btnAbrirFormTareas");
 const form = document.querySelector(".formularioCrearTareas");
+const btnCancelar = document.querySelector("#btnCancelar");
 
 // 1. Abrir el modal al hacer clic en el botón de prueba
 btnAbrirFormTareas.addEventListener("click", () => {
     modal.showModal();
 });
 
-// 2. Procesar el formulario al enviarlo
+// 2. Cerrar el modal al hacer clic en el botón cancelar
+btnCancelar.addEventListener("click", () => {
+    modal.close();
+    form.reset(); // Limpia los campos por si habías escrito algo
+});
+
+// 3. Procesar el formulario al enviarlo
 form.addEventListener("submit", (event) => {
     // Evitamos que la página se recargue
     event.preventDefault();

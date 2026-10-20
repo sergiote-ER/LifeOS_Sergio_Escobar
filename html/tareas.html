@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../src/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <title>LifeOS - Sergio Escobar</title>
 </head>
 
@@ -12,8 +13,8 @@
     <header>
         <nav>
             <h1>Life <span class="logoOS">OS</span></h1>
-            <div>
-                <img src="" alt="Imagen de perfil">
+            <div class="perfil-usuario">
+                <img src="https://via.placeholder.com/60" alt="Imagen de perfil">
                 <p>Nombre de usuario</p>
             </div>
             <ul>
@@ -25,25 +26,26 @@
                 </li>
                 <li>
                     <a href="#">
-                        <i class="fa-solid fa-home"></i>
+                        <i class="fa-solid fa-tasks"></i>
                         <span>Tareas</span>
                     </a>
                 </li>
                 <li>
                     <a href="planes.html">
-                        <i class="fa-solid fa-home"></i>
+                        <i class="fa-solid fa-calendar-days"></i>
                         <span>Planes</span>
                     </a>
                 </li>
                 <li>
                     <a href="gastos.html">
-                        <i class="fa-solid fa-home"></i>
+                        <i class="fa-solid fa-coins"></i>
                         <span>Gastos</span>
                     </a>
                 </li>
             </ul>
         </nav>
     </header>
+
     <main>
         <div class="progresoTareas">
             <h2><span>50</span>% de tareas completadas</h2>
@@ -52,7 +54,7 @@
             </div>
         </div>
 
-        <button id="btnAbrirFormTareas">prueba</button>
+        <button id="btnAbrirFormTareas">Crear tarea</button>
         <dialog id="modalTarea">
             <section>
                 <br>
@@ -83,7 +85,7 @@
                         <input type="submit" value="Crear Tarea" class="botones" />
                     </div>
                     <div>
-                        <input type="submit" value="Cancelar" class="botones">
+                        <input type="button" value="Cancelar" class="botones" id="btnCancelar">
                     </div>
                 </form>
             </section>
@@ -114,7 +116,7 @@
                     </div>
                 </div>
                 <div class="tarea">
-                    <h3>Tarea 2</h3>
+                    <h3>Tarea 3</h3>
                     <p>Fecha de vencimiento: 2022-02-01</p>
                     <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
                     <p>Descripción: Tarea de prueba</p>
@@ -124,7 +126,7 @@
                     </div>
                 </div>
                 <div class="tarea">
-                    <h3>Tarea 2</h3>
+                    <h3>Tarea 4</h3>
                     <p>Fecha de vencimiento: 2022-02-01</p>
                     <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
                     <p>Descripción: Tarea de prueba</p>
@@ -134,7 +136,7 @@
                     </div>
                 </div>
                 <div class="tarea">
-                    <h3>Tarea 2</h3>
+                    <h3>Tarea 5</h3>
                     <p>Fecha de vencimiento: 2022-02-01</p>
                     <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
                     <p>Descripción: Tarea de prueba</p>
@@ -144,7 +146,107 @@
                     </div>
                 </div>
                 <div class="tarea">
-                    <h3>Tarea 2</h3>
+                    <h3>Tarea 6</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 7</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 8</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 9</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 10</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 11</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 12</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 13</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 14</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 15</h3>
+                    <p>Fecha de vencimiento: 2022-02-01</p>
+                    <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
+                    <p>Descripción: Tarea de prueba</p>
+                    <div class="botones">
+                        <button class="botonEditar">Editar</button>
+                        <button class="botonElimnar">Eliminar</button>
+                    </div>
+                </div>
+                <div class="tarea">
+                    <h3>Tarea 16</h3>
                     <p>Fecha de vencimiento: 2022-02-01</p>
                     <p>Prioridad: <span id="prioridadBaja">Baja</span></p>
                     <p>Descripción: Tarea de prueba</p>
@@ -156,8 +258,10 @@
             </div>
         </section>
     </main>
+
     <footer></footer>
-    <script type="module" src="src/main.js"></script>
+
+    <script type="module" src="../src/main.js"></script>
 </body>
 
 </html>
