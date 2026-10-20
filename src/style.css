@@ -1,0 +1,237 @@
+:root {
+  --color-fondo: #ffffff;
+  --color-fondo-menu: #f2f2f2;
+  --color-texto: #1d1826;
+  --color-principal: #ab51f5;
+  --color-principal-hover: #9c27ea;
+  --color-botones-eliminar: #f44336;
+  --color-botones-eliminar-hover: #d32f2f;
+}
+
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: var(--color-fondo);
+}
+
+dialog {
+  width: 90%;
+  max-width: 700px;
+  border: none;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.formularioCrearTareas {
+  background-color: var(--color-fondo-menu);
+  width: 80%;
+  margin: auto;
+  padding: 50px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.formularioCrearTareas label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.formularioCrearTareas input,
+.formularioCrearTareas select {
+  background-color: var(--color-fondo);
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.formularioCrearTareas textarea {
+  width: 100%;
+  height: 100px;
+  background-color: #fff;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+#prioridadAlta,
+#prioridadMedia,
+#prioridadBaja {
+  padding: 0.25rem 0.5rem;
+  font-weight: bold;
+  color: #f2f2f2;
+  border-radius: 5px;
+}
+
+#prioridadAlta {
+  background-color: #f44336;
+}
+
+#prioridadMedia {
+  background-color: #ff9800;
+}
+
+#prioridadBaja {
+  background-color: #4caf50;
+}
+
+.formularioCrearTareas input[type="submit"] {
+  width: 100%;
+  background-color: var(--color-principal);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.formularioCrearTareas input[type="submit"]:hover {
+  background-color: var(--color-principal-hover);
+}
+
+.contenedor-tareas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+}
+.tarea {
+  width: 300px;
+  background-color: white;
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.botonEditar {
+  background-color: var(--color-principal);
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.botonEditar:hover {
+  background-color: var(--color-principal-hover);
+}
+
+.botonElimnar {
+  background-color: var(--color-botones-eliminar);
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.botonElimnar:hover {
+  background-color: var(--color-botones-eliminar-hover);
+}
+
+meter {
+  width: 100%;
+  height: 20px;
+}
+
+meter::-webkit-meter-bar {
+  background: #ccc;
+  border-radius: 5px;
+}
+meter::-webkit-meter-optimum-value {
+  background: #28a745;
+}
+
+meter::-webkit-meter-suboptimum-value {
+  background: #ffc107;
+}
+
+meter::-webkit-meter-even-less-good-value {
+  background: #dc3545;
+}
+
+/* 
+:root {
+  --color-fondo: #121212;
+  --color-texto: #e0e0e0;
+  --color-botones: #ab51f5;
+  --color-botones-hover: #9c27ea;
+}
+
+* {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.formularioCrearTareas {
+  background-color: #1e1e1e;
+  width: 50%;
+  margin: auto;
+  padding: 50px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.formularioCrearTareas label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-texto);
+}
+
+.formularioCrearTareas input,
+.formularioCrearTareas select {
+  background-color: #2c2c2c;
+  color: #fff;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #444;
+  border-radius: 5px;
+}
+
+.formularioCrearTareas input::placeholder {
+  color: #888;
+}
+
+.formularioCrearTareas input[type="submit"] {
+  width: 100%;
+  background-color: var(--color-botones);
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.formularioCrearTareas input[type="submit"]:hover {
+  background-color: var(--color-botones-hover);
+}
+*/
