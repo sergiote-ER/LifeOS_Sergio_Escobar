@@ -1,36 +1,38 @@
-// Seleccionamos los elementos del DOM
 const modal = document.querySelector("#modalTarea");
 const btnAbrirFormTareas = document.querySelector("#btnAbrirFormTareas");
 const form = document.querySelector(".formularioCrearTareas");
 const btnCancelar = document.querySelector("#btnCancelar");
 const contenedorTareas = document.querySelector(".contenedor-tareas");
 
-// Elementos de la barra de progreso
 const textoPorcentaje = document.querySelector(".progresoTareas h2 span");
 const barFill = document.querySelector(".barFill");
 
-// Clave para el localStorage
 const STORAGE_KEY = "tareasLifeOS";
 
-// Función auxiliar para obtener datos de prioridad
-function obtenerTextoPrioridad(valor) {
-  switch (valor) {
-    case "1":
-      return { texto: "Alta", id: "prioridadAlta" };
-    case "2":
-      return { texto: "Media", id: "prioridadMedia" };
-    case "3":
-      return { texto: "Baja", id: "prioridadBaja" };
-    default:
-      return { texto: "Baja", id: "prioridadBaja" };
+// Función simple para leer las tareas de localStorage usando un if/else tradicional
+function obtenerTareas() {
+  const datosGuardados = localStorage.getItem(STORAGE_KEY);
+  if (datosGuardados) {
+    return JSON.parse(datosGuardados);
+  } else {
+    return [];
   }
 }
 
-// Función para actualizar el texto y el ancho de la barra de progreso
-function actualizarBarraProgreso(tareas) {
-  if (!textoPorcentaje || !barFill) {
-    return;
+// Función auxiliar para la prioridad
+function obtenerTextoPrioridad(valor) {
+  if (valor === "1") {
+    return { texto: "Alta", id: "prioridadAlta" };
   }
+  if (valor === "2") return { texto: "Media", id: "prioridadMedia" };
+  {
+    return { texto: "Baja", id: "prioridadBaja" };
+  }
+}
+
+// Actualizar la barra de progreso
+function actualizarBarraProgreso(tareas) {
+  if (!textoPorcentaje || !barFill) return;
 
   const total = tareas.length;
   if (total === 0) {
@@ -42,40 +44,24 @@ function actualizarBarraProgreso(tareas) {
   const completadas = tareas.filter((t) => t.completada).length;
   const porcentaje = Math.round((completadas / total) * 100);
 
-  // Actualizamos el número en el h2 y el ancho de la barra verde/morada
   textoPorcentaje.textContent = porcentaje;
   barFill.style.width = `${porcentaje}%`;
 }
 
-// Función para cambiar el estado de completado al pulsar el checkbox
-function cambiarEstadoTarea(index) {
-  const tareas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  if (tareas[index]) {
-    tareas[index].completada = !tareas[index].completada;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
-    cargarYRenderizarTareas();
-  }
-}
-
-// Función para pintar las tareas en el HTML respetando la estructura original
+// Pintar las tareas en pantalla
 function cargarYRenderizarTareas() {
-  const tareas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-
-  // Actualiza la barra de progreso
+  const tareas = obtenerTareas();
   actualizarBarraProgreso(tareas);
-
-  // Limpia el contenedor antes de renderizar para evitar duplicados
   contenedorTareas.innerHTML = "";
 
   tareas.forEach((tarea, index) => {
     const prioridadInfo = obtenerTextoPrioridad(tarea.prioridad);
-
     const divTarea = document.createElement("div");
     divTarea.classList.add("tarea");
 
     divTarea.innerHTML = `
-            <div class="tarea-header">
-            <h3 class="titulo-tarea ${tarea.completada ? 'tarea-completada' : ''}">
+        <div class="tarea-header">
+            <h3 class="titulo-tarea ${tarea.completada ? "tarea-completada" : ""}">
                 ${tarea.nombre}
             </h3>
             <label class="checkbox-container">
@@ -87,55 +73,83 @@ function cargarYRenderizarTareas() {
         <p>Prioridad: <span id="${prioridadInfo.id}">${prioridadInfo.texto}</span></p>
         <p>Descripción: ${tarea.descripcion}</p>
         <div class="botones">
-            <button class="botonEditar">Editar</button>
+            <button class="botonEditar" onclick="editarTarea(${index})">Editar</button>
             <button class="botonElimnar">Eliminar</button>
         </div>
-        `;
+    `;
 
     contenedorTareas.appendChild(divTarea);
   });
 
+  // Evento del Checkbox
   document.querySelectorAll(".chk-completada").forEach((chk) => {
     chk.addEventListener("change", (e) => {
       const idx = e.target.getAttribute("data-index");
-      cambiarEstadoTarea(idx);
+      const tareasActuales = obtenerTareas();
+      tareasActuales[idx].completada = !tareasActuales[idx].completada;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tareasActuales));
+      cargarYRenderizarTareas();
     });
   });
 }
 
+// Cargar la tarea en el formulario para editar
+window.editarTarea = function (index) {
+  const tareas = obtenerTareas();
+  const tarea = tareas[index];
+
+  document.querySelector("#idTarea").value = index;
+  document.querySelector("#nombre").value = tarea.nombre;
+  document.querySelector("#fecha").value = tarea.fecha;
+  document.querySelector("#prioridad").value = tarea.prioridad;
+  document.querySelector("#descripcion").value = tarea.descripcion;
+
+  modal.showModal();
+};
+
 // Carga inicial
 cargarYRenderizarTareas();
 
-// Modal: Abrir y Cerrar
-btnAbrirFormTareas.addEventListener("click", () => modal.showModal());
+// Abrir modal para CREAR nueva tarea
+btnAbrirFormTareas.addEventListener("click", () => {
+  form.reset();
+  document.querySelector("#idTarea").value = "";
+  modal.showModal();
+});
+
+// Cerrar modal
 btnCancelar.addEventListener("click", () => {
   modal.close();
   form.reset();
 });
 
-// Guardar nueva tarea
+// Guardar (crear o editar)
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   if (!form.checkValidity()) {
-    alert("Por favor, rellena todos los campos obligatorios correctamente.");
+    form.reportValidity();
     return;
   }
 
-  const datos = new FormData(form);
+  const tareas = obtenerTareas();
+  const id = document.querySelector("#idTarea").value;
 
-  const nuevaTarea = {
-    nombre: datos.get("nombre").trim(),
-    fecha: datos.get("fecha").trim(),
-    prioridad: datos.get("prioridad"),
-    descripcion: datos.get("descripcion").trim(),
-    completada: false,
+  const datosTarea = {
+    nombre: document.querySelector("#nombre").value.trim(),
+    fecha: document.querySelector("#fecha").value.trim(),
+    prioridad: document.querySelector("#prioridad").value,
+    descripcion: document.querySelector("#descripcion").value.trim(),
+    completada: id !== "" ? tareas[id].completada : false,
   };
 
-  const tareas = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  tareas.push(nuevaTarea);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
+  if (id !== "") {
+    tareas[id] = datosTarea;
+  } else {
+    tareas.push(datosTarea);
+  }
 
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
   cargarYRenderizarTareas();
   modal.close();
   form.reset();

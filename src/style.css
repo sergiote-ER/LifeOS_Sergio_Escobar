@@ -318,11 +318,12 @@ dialog::backdrop {
   background-color: var(--color-botones-hover);
 }
 
-.botonElimnar {
+.botonElimnar, #btnCancelar {
   background-color: var(--color-botones-eliminar);
   color: var(--color-texto-botones);
+  cursor: pointer;
 }
 
-.botonElimnar:hover {
+.botonElimnar:hover, #btnCancelar:hover {
   background-color: var(--color-botones-eliminar-hover);
 }
