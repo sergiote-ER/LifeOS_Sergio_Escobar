@@ -264,13 +264,12 @@ dialog::backdrop {
   color: var(--color-texto);
   font-size: 18px;
   margin: 0;
-  transition: opacity 0.2s, text-decoration 0.2s;
+
 }
 
 /* Estado cuando la tarea está completada */
 .tarea-completada {
-  text-decoration: line-through;
-  opacity: 0.5;
+  color: var(--color-principal);
 }
 
 .checkbox-container {
