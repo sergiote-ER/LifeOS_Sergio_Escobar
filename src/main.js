@@ -2,6 +2,7 @@ const modal = document.querySelector("#modalTarea");
 const btnAbrirFormTareas = document.querySelector("#btnAbrirFormTareas");
 const form = document.querySelector(".formularioCrearTareas");
 const btnCancelar = document.querySelector("#btnCancelar");
+
 const contenedorTareas = document.querySelector(".contenedor-tareas");
 
 const textoPorcentaje = document.querySelector(".progresoTareas h2 span");
@@ -9,30 +10,38 @@ const barFill = document.querySelector(".barFill");
 
 const STORAGE_KEY = "tareasLifeOS";
 
-// Función simple para leer las tareas de localStorage usando un if/else tradicional
-function obtenerTareas() {
+// Función simple para leer las tareas de localStorage usando un if else
+const obtenerTareas = () => {
   const datosGuardados = localStorage.getItem(STORAGE_KEY);
   if (datosGuardados) {
     return JSON.parse(datosGuardados);
   } else {
     return [];
   }
-}
+};
 
-// Función auxiliar para la prioridad
-function obtenerTextoPrioridad(valor) {
+const borrarTareas = (id) => {
+  const tareas = obtenerTareas();
+  tareas.splice(id, 1);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
+};
+
+// Función para asignar la prioridad para luego renderizarla bien con los colores y eso
+const obtenerTextoPrioridad = (valor) => {
   if (valor === "1") {
     return { texto: "Alta", id: "prioridadAlta" };
-  }
-  if (valor === "2") return { texto: "Media", id: "prioridadMedia" };
-  {
+  } else if (valor === "2") {
+    return { texto: "Media", id: "prioridadMedia" };
+  } else {
     return { texto: "Baja", id: "prioridadBaja" };
   }
-}
+};
 
 // Actualizar la barra de progreso
-function actualizarBarraProgreso(tareas) {
-  if (!textoPorcentaje || !barFill) return;
+const actualizarBarraProgreso = (tareas) => {
+  if (!textoPorcentaje || !barFill) {
+    return;
+  }
 
   const total = tareas.length;
   if (total === 0) {
@@ -46,10 +55,10 @@ function actualizarBarraProgreso(tareas) {
 
   textoPorcentaje.textContent = porcentaje;
   barFill.style.width = `${porcentaje}%`;
-}
+};
 
 // Pintar las tareas en pantalla
-function cargarYRenderizarTareas() {
+const cargarYRenderizarTareas = () => {
   const tareas = obtenerTareas();
   actualizarBarraProgreso(tareas);
   contenedorTareas.innerHTML = "";
@@ -65,7 +74,7 @@ function cargarYRenderizarTareas() {
                 ${tarea.nombre}
             </h3>
             <label class="checkbox-container">
-                <input type="checkbox" class="chk-completada" data-index="${index}" ${tarea.completada ? "checked" : ""}>
+                <input type="checkbox" class="chk-completada" data-id="${index}" ${tarea.completada ? "checked" : ""}>
                 Completada
             </label>
         </div>
@@ -73,8 +82,8 @@ function cargarYRenderizarTareas() {
         <p>Prioridad: <span id="${prioridadInfo.id}">${prioridadInfo.texto}</span></p>
         <p>Descripción: ${tarea.descripcion}</p>
         <div class="botones">
-            <button class="botonEditar" onclick="editarTarea(${index})">Editar</button>
-            <button class="botonElimnar">Eliminar</button>
+            <button class="botonEditar" data-id="${index}">Editar</button>
+            <button class="botonEliminar" data-id="${index}">Eliminar</button>
         </div>
     `;
 
@@ -82,19 +91,19 @@ function cargarYRenderizarTareas() {
   });
 
   // Evento del Checkbox
-  document.querySelectorAll(".chk-completada").forEach((chk) => {
-    chk.addEventListener("change", (e) => {
-      const idx = e.target.getAttribute("data-index");
+  document.querySelectorAll(".chk-completada").forEach((check) => {
+    check.addEventListener("change", (e) => {
+      const idx = e.target.getAttribute("data-id");
       const tareasActuales = obtenerTareas();
       tareasActuales[idx].completada = !tareasActuales[idx].completada;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tareasActuales));
       cargarYRenderizarTareas();
     });
   });
-}
+};
 
 // Cargar la tarea en el formulario para editar
-window.editarTarea = function (index) {
+const cargarTareaEnFormulario = (index) => {
   const tareas = obtenerTareas();
   const tarea = tareas[index];
 
@@ -107,7 +116,7 @@ window.editarTarea = function (index) {
   modal.showModal();
 };
 
-// Carga inicial
+// Carga inicial para ver de primeras
 cargarYRenderizarTareas();
 
 // Abrir modal para CREAR nueva tarea
@@ -121,6 +130,25 @@ btnAbrirFormTareas.addEventListener("click", () => {
 btnCancelar.addEventListener("click", () => {
   modal.close();
   form.reset();
+});
+
+contenedorTareas.addEventListener("click", (e) => {
+  const id = e.target.getAttribute("data-id");
+
+  // Si hacen clic en el botón de Editar
+  if (e.target.classList.contains("botonEditar")) {
+    cargarTareaEnFormulario(id);
+  }
+
+  if (e.target.classList.contains("botonEliminar")) {
+    const confirmar = confirm(
+      "¿Estás seguro de que deseas eliminar esta tarea?",
+    );
+    if (confirmar) {
+      borrarTareas(id);
+      cargarYRenderizarTareas();
+    }
+  }
 });
 
 // Guardar (crear o editar)

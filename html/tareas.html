@@ -48,53 +48,58 @@
 
     <main>
         <div class="progresoTareas">
-            <h2><span>50</span>% de tareas completadas</h2>
+            <h2><span>0</span>% de tareas completadas</h2>
             <div class="bar">
                 <div class="barFill"></div>
             </div>
         </div>
+        <section>
 
-        <button id="btnAbrirFormTareas">Crear tarea</button>
-        <dialog id="modalTarea">
-            <section>
-                <br>
-                <form action="" class="formularioCrearTareas">
-                    <input type="hidden" id="idTarea" name="idTarea" value="">
-                    <h2>Crear tareas</h2>
-                    <div>
-                        <label for="nombre">Nombre de la tarea:</label>
-                        <input type="text" id="nombre" name="nombre" required>
-                    </div>
-                    <div>
-                        <label for="fecha">Fecha de vencimiento:</label>
-                        <input type="date" id="fecha" name="fecha" required>
-                    </div>
-                    <div>
-                        <label for="prioridad">Prioridad</label>
-                        <select id="prioridad" name="prioridad" required>
-                            <option value="" selected disabled>-- Selecciona una --</option>
-                            <option value="3">Baja</option>
-                            <option value="2">Media</option>
-                            <option value="1">Alta</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="descripcion">Descripción de la tarea:</label>
-                        <textarea id="descripcion" name="descripcion" required></textarea>
-                    </div>
-                    <div>
-                        <input type="submit" value="Crear Tarea" class="botones" />
-                    </div>
-                    <div>
-                        <input type="button" value="Cancelar" id="btnCancelar">
-                    </div>
-                </form>
-            </section>
-        </dialog>
+            <!-- <button id="btnAbrirFormTareas">+ Crear tarea</button> -->
+            <dialog id="modalTarea">
+                <section>
+                    <br>
+                    <form action="" class="formularioCrearTareas">
+                        <input type="hidden" id="idTarea" name="idTarea" value="">
+                        <h2>Crear tareas</h2>
+                        <div>
+                            <label for="nombre">Nombre de la tarea:</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div>
+                            <label for="fecha">Fecha de vencimiento:</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        <div>
+                            <label for="prioridad">Prioridad</label>
+                            <select id="prioridad" name="prioridad" required>
+                                <option value="" selected disabled>-- Selecciona una --</option>
+                                <option value="3">Baja</option>
+                                <option value="2">Media</option>
+                                <option value="1">Alta</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="descripcion">Descripción de la tarea:</label>
+                            <textarea id="descripcion" name="descripcion" required></textarea>
+                        </div>
+                        <div>
+                            <input type="submit" value="Crear Tarea" class="botones" />
+                        </div>
+                        <div>
+                            <input type="button" value="Cancelar" id="btnCancelar">
+                        </div>
+                    </form>
+                </section>
+            </dialog>
+        </section>
 
         <section>
-            <br>
-            <h2>Tareas</h2>
+            <div class="contenedor-crear-tareas">
+                <h2>Tareas</h2>
+                <button id="btnAbrirFormTareas">+ Crear tarea</button>
+
+            </div>
             <div class="contenedor-tareas"></div>
         </section>
     </main>
