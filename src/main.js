@@ -1,22 +1,33 @@
 const modalTarea = document.querySelector("#modalTarea");
 const modalGastos = document.querySelector("#modalGastos");
+const modalPlanes = document.querySelector("#modalPlanes");
 const btnAbrirFormTareas = document.querySelector("#btnAbrirFormTareas");
 const btnAbrirFormGastos = document.querySelector("#btnAbrirFormGastos");
+const btnAbrirFormPlanes = document.querySelector("#btnAbrirFormPlanes");
 const formTareas = document.querySelector(".formularioCrearTareas");
 const formGastos = document.querySelector(".formularioCrearGastos");
+const formPlanes = document.querySelector(".formularioCrearPlanes");
 
 const btnCancelarTarea = document.querySelector("#btnCancelar");
 const btnCancelarGasto = document.querySelector("#btnCancelarGasto");
+const btnCancelarPlan = document.querySelector("#btnCancelarPlan");
 
 const contenedorTareas = document.querySelector(".contenedor-tareas");
 const contenedorGastos = document.querySelector(".contenedor-gastos");
+const contenedorPlanes = document.querySelector(".contenedor-planes");
 
+const textoTotalPlanes = document.querySelector(".progresoTareas h2 span");
 const textoTotalGastos = document.querySelector(".progresoTareas h2 span");
 const textoPorcentaje = document.querySelector(".progresoTareas h2 span");
 const barFill = document.querySelector(".barFill");
 
 const CLAVE_ALMACENAMIENTO_LOCAL_TAREAS = "tareasLifeOS";
 const CLAVE_ALMACENAMIENTO_LOCAL_GASTOS = "gastosLifeOS";
+const CLAVE_ALMACENAMIENTO_LOCAL_PLANES = "planesLifeOS";
+
+const contenedorPlanesHome = document.querySelector(".contenedor-planes-home");
+const contenedorGastosHome = document.querySelector(".contenedor-gastos-home");
+const contenedorTareasHome = document.querySelector(".contenedor-tareas-home");
 
 // Tuve que añadir un if else en todo para que si no existe, no intente hacer la función, porque me rompía todo al estar en distintos html y no funcionaba nada porque se rompía en todas partes
 
@@ -369,3 +380,209 @@ if (formGastos) {
     formGastos.reset();
   });
 }
+
+/* Lógica de los planes */
+
+const obtenerPlanes = () => {
+  const datosGuardados = localStorage.getItem(
+    CLAVE_ALMACENAMIENTO_LOCAL_PLANES,
+  );
+  if (datosGuardados) {
+    return JSON.parse(datosGuardados);
+  } else {
+    return [];
+  }
+};
+
+const actualizarTotalPlanes = (planes) => {
+  if (!textoTotalPlanes) return;
+
+  // Mostramos el número total de planes en lugar de sumar cantidades que no existen
+  textoTotalPlanes.textContent = planes.length;
+};
+
+const cargarYRenderizarPlanes = () => {
+  if (!contenedorPlanes) {
+    return;
+  }
+  const planes = obtenerPlanes();
+  actualizarTotalPlanes(planes);
+  contenedorPlanes.innerHTML = "";
+
+  planes.forEach((plan, index) => {
+    const divPlan = document.createElement("div");
+    divPlan.classList.add("plan");
+
+    divPlan.innerHTML = `
+        <div class="planHeader">
+            <h3 class="planTitulo">${plan.nombre}</h3>
+        </div>
+        <p>Fecha: ${plan.fecha}</p>
+        <div class="botones">
+            <button class="botonEditarPlan" data-id="${index}">Editar</button>
+            <button class="botonEliminarPlan" data-id="${index}">Eliminar</button>
+        </div>
+    `;
+
+    contenedorPlanes.appendChild(divPlan);
+  });
+};
+
+const cargarPlanEnFormulario = (index) => {
+  const planes = obtenerPlanes();
+  const plan = planes[index];
+
+  document.querySelector("#idPlan").value = index;
+  document.querySelector("#nombrePlan").value = plan.nombre;
+  document.querySelector("#fechaPlan").value = plan.fecha;
+
+  modalPlanes.showModal();
+};
+
+const borrarPlan = (index) => {
+  const planes = obtenerPlanes();
+  planes.splice(index, 1);
+  localStorage.setItem(
+    CLAVE_ALMACENAMIENTO_LOCAL_PLANES,
+    JSON.stringify(planes),
+  );
+};
+
+if (contenedorPlanes) {
+  cargarYRenderizarPlanes();
+}
+
+// Abrir modal para CREAR
+if (btnAbrirFormPlanes) {
+  btnAbrirFormPlanes.addEventListener("click", () => {
+    formPlanes.reset();
+    document.querySelector("#idPlan").value = "";
+    modalPlanes.showModal();
+  });
+}
+
+// Cerrar modal
+if (btnCancelarPlan) {
+  btnCancelarPlan.addEventListener("click", () => {
+    modalPlanes.close();
+    formPlanes.reset();
+  });
+}
+
+if (contenedorPlanes) {
+  contenedorPlanes.addEventListener("click", (e) => {
+    const id = e.target.getAttribute("data-id");
+
+    if (e.target.classList.contains("botonEditarPlan")) {
+      cargarPlanEnFormulario(id);
+    }
+
+    if (e.target.classList.contains("botonEliminarPlan")) {
+      const confirmar = confirm(
+        "¿Estás seguro de que deseas eliminar este plan?",
+      );
+      if (confirmar) {
+        borrarPlan(id);
+        cargarYRenderizarPlanes();
+      }
+    }
+  });
+}
+
+if (formPlanes) {
+  formPlanes.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!formPlanes.checkValidity()) {
+      formPlanes.reportValidity();
+      return;
+    }
+
+    const planes = obtenerPlanes();
+    const id = document.querySelector("#idPlan").value;
+
+    const datosPlan = {
+      nombre: document.querySelector("#nombrePlan").value.trim(),
+      fecha: document.querySelector("#fechaPlan").value.trim(),
+    };
+
+    if (id !== "") {
+      planes[id] = datosPlan;
+    } else {
+      planes.push(datosPlan);
+    }
+
+    localStorage.setItem(
+      CLAVE_ALMACENAMIENTO_LOCAL_PLANES,
+      JSON.stringify(planes),
+    );
+    cargarYRenderizarPlanes();
+    modalPlanes.close();
+    formPlanes.reset();
+  });
+}
+
+const cargarHome = () => {
+  if (contenedorPlanesHome) {
+    const planes = obtenerPlanes();
+    const tituloPlanes = contenedorPlanesHome.querySelector("h2");
+    contenedorPlanesHome.innerHTML = "";
+    if (tituloPlanes) contenedorPlanesHome.appendChild(tituloPlanes);
+    // Uso reverse() para mostrar los planes mas recientes primero
+    planes
+      .reverse()
+      .slice(0, 6)
+      .forEach((plan) => {
+        const div = document.createElement("div");
+        div.classList.add("plan-home");
+        div.innerHTML = `<span>${plan.nombre}</span> <span>Fecha: ${plan.fecha}</span>`;
+        contenedorPlanesHome.appendChild(div);
+      });
+  }
+
+  if (contenedorGastosHome) {
+    const gastos = obtenerGastos();
+    const tituloGastos = contenedorGastosHome.querySelector("h2");
+    contenedorGastosHome.innerHTML = "";
+    if (tituloGastos) contenedorGastosHome.appendChild(tituloGastos);
+    // Uso reverse() para mostrar los gastos mas recientes primero
+    gastos
+      .reverse()
+      .slice(0, 7)
+      .forEach((gasto) => {
+        const div = document.createElement("div");
+        div.classList.add("gasto-home");
+        div.innerHTML = `<span>${gasto.nombre}</span> <span>${parseFloat(gasto.cantidad).toFixed(2)} €</span>`;
+        contenedorGastosHome.appendChild(div);
+      });
+  }
+
+  if (contenedorTareasHome) {
+    const tareas = obtenerTareas();
+    const tituloTareas = contenedorTareasHome.querySelector("h2");
+    contenedorTareasHome.innerHTML = "";
+    if (tituloTareas) contenedorTareasHome.appendChild(tituloTareas);
+    // Uso reverse() para mostrar las tareas mas recientes primero
+    tareas
+      .reverse()
+      .slice(0, 6)
+      .forEach((tarea) => {
+        const prioridadInfo = obtenerTextoPrioridad(tarea.prioridad);
+        const div = document.createElement("div");
+        div.classList.add("tarea-home");
+        div.innerHTML = `
+        <div class="tarea-home-header">
+            <h3 class="titulo-tarea ${tarea.completada ? "tarea-completada" : ""}">${tarea.nombre}</h3>
+            <span><strong>Fecha vencimiento:</strong> ${tarea.fecha}</span>
+        </div>
+        <div class="tarea-home-footer">
+            <span><strong>Descripción:</strong> ${tarea.descripcion}</span>
+            <span>Prioridad: <span id="${prioridadInfo.id}">${prioridadInfo.texto}</span></span>
+        </div>
+      `;
+        contenedorTareasHome.appendChild(div);
+      });
+  }
+};
+
+cargarHome();

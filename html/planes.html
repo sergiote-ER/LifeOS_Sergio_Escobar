@@ -46,7 +46,38 @@
         </nav>
     </header>
     <main>
+        <section>
+            <dialog id="modalPlanes">
+                <section>
+                    <form action="" class="formularioCrearPlanes">
+                        <input type="hidden" id="idPlan" name="idPlan" value="">
+                        <h2>Añadir plan</h2>
+                        <div>
+                            <label for="nombrePlan">Nombre del plan:</label>
+                            <input type="text" id="nombrePlan" name="nombrePlan" required>
+                        </div>
+                        <div>
+                            <label for="fechaPlan">Fecha del plan:</label>
+                            <input type="date" id="fechaPlan" name="fechaPlan" required>
+                        </div>
+                        <div>
+                            <input type="submit" value="Añadir plan" class="botones" />
+                        </div>
+                        <div>
+                            <input type="button" value="Cancelar" id="btnCancelarPlan">
+                        </div>
+                    </form>
+                </section>
+            </dialog>
+        </section>
 
+        <section>
+            <div class="contenedor-crear-planes">
+                <h2>Planes</h2>
+                <button id="btnAbrirFormPlanes">+ Añadir plan</button>
+            </div>
+            <div class="contenedor-planes"></div>
+        </section>
     </main>
     <footer></footer>
 </body>
