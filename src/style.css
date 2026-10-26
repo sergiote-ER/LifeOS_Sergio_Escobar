@@ -1,15 +1,15 @@
 :root {
-  --color-fondo: #ffffff;
-  --color-fondo-menu: #f2f2f2;
-  --color-texto: #1d1826;
-  --color-texto-botones: #ffffff;
-  --color-principal: #ab51f5;
-  --color-principal-hover: #9c27ea;
-  --color-botones: #ab51f5;
-  --color-botones-hover: #9c27ea;
-  --color-botones-eliminar: #fa6e64;
-  --color-botones-eliminar-hover: #d32f2f;
-  --tamanio-letra-menu-titulo-dashboard: 14px;
+  --colorFondo: #ffffff;
+  --colorFondoMenu: #f2f2f2;
+  --colorTexto: #1d1826;
+  --colorTextoBotones: #ffffff;
+  --colorPrincipal: #ab51f5;
+  --colorPrincipalHover: #9c27ea;
+  --colorBotones: #ab51f5;
+  --colorBotonesHover: #9c27ea;
+  --colorBotonesEliminar: #fa6e64;
+  --colorBotonesEliminarHover: #d32f2f;
+  --tamanioLetraMenuTituloDashboard: 14px;
 }
 
 @import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
@@ -22,14 +22,14 @@
 }
 
 body {
-  background-color: var(--color-fondo);
+  background-color: var(--colorFondo);
   display: flex;
   flex-direction: row;
   min-height: 100vh;
 }
 
 header {
-  background-color: var(--color-fondo-menu);
+  background-color: var(--colorFondoMenu);
   display: flex;
   flex-direction: column;
   padding: 40px 20px;
@@ -53,32 +53,32 @@ header nav ul li {
   font-weight: bold;
   list-style: none;
   box-shadow: 0 0 20px rgba(0, 0, 0, 0.021);
-  font-size: var(--tamanio-letra-menu-titulo-dashboard)
+  font-size: var(--tamanioLetraMenuTituloDashboard);
 }
 
 header nav ul li a {
-  background-color: var(--color-fondo);
+  background-color: var(--colorFondo);
   border-radius: 10px;
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--color-texto);
+  color: var(--colorTexto);
   padding: 12px;
   transition: background-color 0.2s;
 }
 
 header nav ul li a:hover {
-  background-color: var(--color-principal-hover);
-  color: var(--color-texto-botones);
+  background-color: var(--colorPrincipalHover);
+  color: var(--colorTextoBotones);
 }
 
-header nav .logoOS {
-  color: var(--color-principal);
+header nav .logoOs {
+  color: var(--colorPrincipal);
 }
 
-.perfil-usuario {
+.perfilUsuario {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -86,18 +86,18 @@ header nav .logoOS {
   margin: 30px 0;
 }
 
-.perfil-usuario img {
+.perfilUsuario img {
   width: 60px;
   height: 60px;
   border-radius: 50%;
   object-fit: cover;
-  background-color: var(--color-fondo);
+  background-color: var(--colorFondo);
 }
 
-.perfil-usuario p {
+.perfilUsuario p {
   margin: 0;
   font-weight: bold;
-  color: var(--color-texto);
+  color: var(--colorTexto);
   font-size: 18px;
 }
 
@@ -115,27 +115,27 @@ main {
   align-items: start;
 }
 
-.columna-izquierda,
-.columna-derecha {
+.columnaIzquierda,
+.columnaDerecha {
   display: flex;
   flex-direction: column;
   gap: 25px;
 }
 
 .calendario, 
-.contenedor-gastos-home, 
-.contenedor-planes-home, 
-.contenedor-tareas-home {
+.contenedorGastosHome, 
+.contenedorPlanesHome, 
+.contenedorTareasHome {
   display: flex;
   flex-direction: column;
   gap: 15px;
   padding: 20px;
   border-radius: 10px;
-  background-color: var(--color-fondo-menu);
+  background-color: var(--colorFondoMenu);
 }
 
 .calendario {
-  background-color: var(--color-fondo-menu);
+  background-color: var(--colorFondoMenu);
   padding: 20px;
   border-radius: 10px;
   display: flex;
@@ -144,23 +144,20 @@ main {
   height: 180px;
 }
 
-/* Título del calendario */
 .calendario h2 {
   text-align: center;
-  color: var(--color-texto);
+  color: var(--colorTexto);
   font-size: 18px;
   margin: 0;
 }
 
-/* Distribución horizontal de los 7 días de la semana */
-.dias-semana {
+.diasSemana {
   display: flex;
   justify-content: space-between;
   gap: 8px;
 }
 
-/* Estructura individual de cada columna de día */
-.dia-columna {
+.diaColumna {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -169,81 +166,79 @@ main {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* Cabecera superior con la letra del día (color principal) */
-.dia-letra {
-  background-color: var(--color-principal);
-  color: var(--color-texto-botones);
+.diaLetra {
+  background-color: var(--colorPrincipal);
+  color: var(--colorTextoBotones);
   text-align: center;
   font-weight: bold;
   padding: 6px 0;
   font-size: 13px;
 }
 
-/* Caja blanca inferior de cada día */
-.dia-caja {
-  background-color: var(--color-fondo);
+.diaCaja {
+  background-color: var(--colorFondo);
   height: 45px;
 }
-.contenedor-planes-home {
+
+.contenedorPlanesHome {
   height: 450px;
 }
 
-.contenedor-tareas-home {
+.contenedorTareasHome {
   height: 720px;
 }
 
-.contenedor-gastos-home {
+.contenedorGastosHome {
   height: 450px;
 }
 
-/* Estilo compacto para los elementos dentro del HOME */
-.gasto-home,
-.plan-home {
-  background-color: var(--color-fondo);
+.gastoHome,
+.planHome {
+  background-color: var(--colorFondo);
   padding: 12px 18px;
   border-radius: 50px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  font-size: var(--tamanio-letra-menu-titulo-dashboard);
-  border: 1px solid var(--color-principal);
+  font-size: var(--tamanioLetraMenuTituloDashboard);
+  border: 1px solid var(--colorPrincipal);
 }
 
-.gasto-home span,
-.plan-home span {
+.gastoHome span,
+.planHome span {
   font-weight: bold;
-  color: var(--color-texto);
+  color: var(--colorTexto);
 }
 
-.tarea-home {
-  background-color: var(--color-fondo);
+.tareaHome {
+  background-color: var(--colorFondo);
   padding: 12px 18px;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-  font-size: var(--tamanio-letra-menu-titulo-dashboard);
-  border: 1px solid var(--color-principal);
+  font-size: var(--tamanioLetraMenuTituloDashboard);
+  border: 1px solid var(--colorPrincipal);
 }
 
-.tarea-home-header,
-.tarea-home-footer {
+.tareaHomeHeader,
+.tareaHomeFooter {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.tarea-home h3 {
+.tareaHome h3 {
   font-size: 15px;
-  color: var(--color-texto);
+  color: var(--colorTexto);
   margin: 0;
 }
 
-.tarea-home span {
+.tareaHome span {
   font-size: 13px;
-  color: var(--color-texto);
+  color: var(--colorTexto);
 }
 
 .progresoTareas {
@@ -262,13 +257,12 @@ main {
 
 .barFill {
   width: 0%;
-  background: var(--color-principal);
+  background: var(--colorPrincipal);
   border-radius: 50px;
   height: 12px;
   transition: width 0.3s ease;
 }
 
-/* Estilos para el Modal/Diálogo */
 dialog {
   width: 90%;
   max-width: 550px;
@@ -289,7 +283,7 @@ dialog {
 .formularioCrearTareas,
 .formularioCrearGastos,
 .formularioCrearPlanes {
-  background-color: var(--color-fondo-menu);
+  background-color: var(--colorFondoMenu);
   width: 100%;
   padding: 30px;
   border-radius: 16px;
@@ -299,7 +293,7 @@ dialog {
 .formularioCrearGastos h2,
 .formularioCrearPlanes h2 {
   margin-bottom: 20px;
-  color: var(--color-texto);
+  color: var(--colorTexto);
 }
 
 .formularioCrearTareas label,
@@ -308,7 +302,7 @@ dialog {
   display: block;
   margin-bottom: 8px;
   font-weight: bold;
-  font-size: var(--tamanio-letra-menu-titulo-dashboard);
+  font-size: var(--tamanioLetraMenuTituloDashboard);
 }
 
 .formularioCrearTareas input,
@@ -320,14 +314,14 @@ dialog {
 .formularioCrearPlanes input,
 .formularioCrearPlanes select,
 .formularioCrearPlanes textarea {
-  background-color: var(--color-fondo);
+  background-color: var(--colorFondo);
   display: block;
   width: 100%;
   padding: 10px;
   margin-bottom: 18px;
   border: 1px solid #ccc;
   border-radius: 6px;
-  font-size: var(--tamanio-letra-menu-titulo-dashboard);
+  font-size: var(--tamanioLetraMenuTituloDashboard);
 }
 
 .formularioCrearTareas textarea,
@@ -337,7 +331,6 @@ dialog {
   resize: vertical;
 }
 
-/* Badges de Prioridad */
 #prioridadAlta,
 #prioridadMedia,
 #prioridadBaja {
@@ -370,8 +363,8 @@ dialog {
 .formularioCrearGastos input[type="submit"],
 .formularioCrearPlanes input[type="submit"] {
   width: 100%;
-  background-color: var(--color-principal);
-  color: var(--color-texto-botones);
+  background-color: var(--colorPrincipal);
+  color: var(--colorTextoBotones);
   padding: 12px;
   border: none;
   border-radius: 8px;
@@ -383,21 +376,20 @@ dialog {
 .formularioCrearTareas input[type="submit"]:hover,
 .formularioCrearGastos input[type="submit"]:hover,
 .formularioCrearPlanes input[type="submit"]:hover {
-  background-color: var(--color-principal-hover);
+  background-color: var(--colorPrincipalHover);
 }
 
-/* Contenedor y Tarjetas de Tareas */
-.contenedor-tareas,
-.contenedor-planes {
+.contenedorTareas,
+.contenedorPlanes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
   margin-top: 20px;
 }
 
-.contenedor-crear-tareas,
-.contenedor-crear-gastos,
-.contenedor-crear-planes {
+.contenedorCrearTareas,
+.contenedorCrearGastos,
+.contenedorCrearPlanes {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -407,7 +399,7 @@ dialog {
 
 .tarea,
 .plan {
-  background-color: var(--color-fondo);
+  background-color: var(--colorFondo);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -423,8 +415,7 @@ dialog {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
 }
 
-/* Encabezado dentro de cada tarjeta */
-.tarea-header,
+.tareaHeader,
 .planHeader {
   display: flex;
   align-items: center;
@@ -434,34 +425,33 @@ dialog {
 
 .tarea h3,
 .plan h3 {
-  color: var(--color-texto);
+  color: var(--colorTexto);
   font-size: 18px;
   margin: 0;
 }
 
-/* Estado cuando la tarea está completada */
-.tarea-completada {
-  color: var(--color-principal);
+.tareaCompletada {
+  color: var(--colorPrincipal);
 }
 
-.checkbox-container {
+.checkboxContainer {
   display: flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
   font-size: 13px;
-  color: var(--color-texto);
-  accent-color: var(--color-botones);
+  color: var(--colorTexto);
+  accent-color: var(--colorBotones);
 }
 
-.checkbox-container input {
+.checkboxContainer input {
   cursor: pointer;
 }
 
 .tarea p,
 .plan p {
-  font-size: var(--tamanio-letra-menu-titulo-dashboard);
-  color: var(--color-texto);
+  font-size: var(--tamanioLetraMenuTituloDashboard);
+  color: var(--colorTexto);
 }
 
 .tarea .botones,
@@ -504,8 +494,8 @@ dialog {
 #btnAbrirFormTareas,
 #btnAbrirFormGastos,
 #btnAbrirFormPlanes {
-  background-color: var(--color-botones);
-  color: var(--color-texto-botones);
+  background-color: var(--colorBotones);
+  color: var(--colorTextoBotones);
 }
 
 .botonEditar:hover,
@@ -513,7 +503,7 @@ dialog {
 #btnAbrirFormTareas:hover,
 #btnAbrirFormGastos:hover,
 #btnAbrirFormPlanes:hover {
-  background-color: var(--color-botones-hover);
+  background-color: var(--colorBotonesHover);
 }
 
 .botonEliminar,
@@ -521,8 +511,8 @@ dialog {
 #btnCancelar,
 #btnCancelarGasto,
 #btnCancelarPlan {
-  background-color: var(--color-botones-eliminar);
-  color: var(--color-texto-botones);
+  background-color: var(--colorBotonesEliminar);
+  color: var(--colorTextoBotones);
   cursor: pointer;
   font-weight: bold;
 }
@@ -532,19 +522,18 @@ dialog {
 #btnCancelar:hover,
 #btnCancelarGasto:hover,
 #btnCancelarPlan:hover {
-  background-color: var(--color-botones-eliminar-hover);
+  background-color: var(--colorBotonesEliminarHover);
 }
 
-.contenedor-gastos {
+.contenedorGastos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
   margin-top: 20px;
 }
 
-/* Tarjeta de gasto con el formato ancho que te gusta */
 .gasto {
-  background-color: var(--color-fondo);
+  background-color: var(--colorFondo);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -559,7 +548,6 @@ dialog {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
 }
 
-/* Estructura interna de los textos del gasto */
 .gastoHeader {
   display: flex;
   justify-content: space-between;
@@ -568,13 +556,13 @@ dialog {
 
 .gastoHeader h3 {
   font-size: 18px;
-  color: var(--color-texto);
+  color: var(--colorTexto);
   margin: 0;
 }
 
 .gastoHeader span {
   font-size: 16px;
-  color: var(--color-principal);
+  color: var(--colorPrincipal);
   font-weight: bold;
 }
 
@@ -592,22 +580,22 @@ dialog {
   border-radius: 6px;
   cursor: pointer;
   font-weight: bold;
-  font-size: var(--tamanio-letra-menu-titulo-dashboard);
-  color: var(--color-texto-botones);
+  font-size: var(--tamanioLetraMenuTituloDashboard);
+  color: var(--colorTextoBotones);
 }
 
 .gasto .botonEditarGasto {
-  background-color: var(--color-botones);
+  background-color: var(--colorBotones);
 }
 
 .gasto .botonEditarGasto:hover {
-  background-color: var(--color-botones-hover);
+  background-color: var(--colorBotonesHover);
 }
 
 .gasto .botonEliminarGasto {
-  background-color: var(--color-botones-eliminar);
+  background-color: var(--colorBotonesEliminar);
 }
 
 .gasto .botonEliminarGasto:hover {
-  background-color: var(--color-botones-eliminar-hover);
+  background-color: var(--colorBotonesEliminarHover);
 }

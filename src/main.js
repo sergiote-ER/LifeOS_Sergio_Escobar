@@ -1,3 +1,5 @@
+// He centralizado la selección de todos los elementos del DOM aquí al inicio utilizando camelCase
+//  en todo porque se supone que todo se escribe con camelCase, si no, pues, creíá que sí
 const modalTarea = document.querySelector("#modalTarea");
 const modalGastos = document.querySelector("#modalGastos");
 const modalPlanes = document.querySelector("#modalPlanes");
@@ -12,32 +14,36 @@ const btnCancelarTarea = document.querySelector("#btnCancelar");
 const btnCancelarGasto = document.querySelector("#btnCancelarGasto");
 const btnCancelarPlan = document.querySelector("#btnCancelarPlan");
 
-const contenedorTareas = document.querySelector(".contenedor-tareas");
-const contenedorGastos = document.querySelector(".contenedor-gastos");
-const contenedorPlanes = document.querySelector(".contenedor-planes");
+const contenedorTareas = document.querySelector(".contenedorTareas");
+const contenedorGastos = document.querySelector(".contenedorGastos");
+const contenedorPlanes = document.querySelector(".contenedorPlanes");
 
 const textoTotalPlanes = document.querySelector(".progresoTareas h2 span");
 const textoTotalGastos = document.querySelector(".progresoTareas h2 span");
 const textoPorcentaje = document.querySelector(".progresoTareas h2 span");
 const barFill = document.querySelector(".barFill");
 
-const CLAVE_ALMACENAMIENTO_LOCAL_TAREAS = "tareasLifeOS";
-const CLAVE_ALMACENAMIENTO_LOCAL_GASTOS = "gastosLifeOS";
-const CLAVE_ALMACENAMIENTO_LOCAL_PLANES = "planesLifeOS";
+const claveAlmacenamientoLocalTareas = "tareasLifeOS";
+const claveAlmacenamientoLocalGastos = "gastosLifeOS";
+const claveAlmacenamientoLocalPlanes = "planesLifeOS";
 
-const contenedorPlanesHome = document.querySelector(".contenedor-planes-home");
-const contenedorGastosHome = document.querySelector(".contenedor-gastos-home");
-const contenedorTareasHome = document.querySelector(".contenedor-tareas-home");
+const contenedorPlanesHome = document.querySelector(".contenedorPlanesHome");
+const contenedorGastosHome = document.querySelector(".contenedorGastosHome");
+const contenedorTareasHome = document.querySelector(".contenedorTareasHome");
 
-// Tuve que añadir un if else en todo para que si no existe, no intente hacer la función, porque me rompía todo al estar en distintos html y no funcionaba nada porque se rompía en todas partes
+// Tuve que añadir un if else en todo para que si no existe, no intenta hacer la función,
+// porque me rompía todo al estar en distintos html y no funcionaba nada porque se rompía en todas partes
+// al no haber ciertos contenedores o elementos varios
+
+// La lógica de las tareas, gastos y plane sestá hecha de la misma manera exactamente,
+// no hay ninguna diferencia en el código, solo en la estructura de datos
+// así que solo pongo los comentarios una vez.
 
 /* Lógica de las tareas */
 
 // Función simple para leer las tareas de localStorage usando un if else
 const obtenerTareas = () => {
-  const datosGuardados = localStorage.getItem(
-    CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
-  );
+  const datosGuardados = localStorage.getItem(claveAlmacenamientoLocalTareas);
   if (datosGuardados) {
     return JSON.parse(datosGuardados);
   } else {
@@ -48,13 +54,13 @@ const obtenerTareas = () => {
 const borrarTareas = (id) => {
   const tareas = obtenerTareas();
   tareas.splice(id, 1);
-  localStorage.setItem(
-    CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
-    JSON.stringify(tareas),
-  );
+  localStorage.setItem(claveAlmacenamientoLocalTareas, JSON.stringify(tareas));
 };
 
 // Función para asignar la prioridad para luego renderizarla bien con los colores y eso
+// He implementado esto para asociar de manera limpia un texto descriptivo y un
+// identificador CSS específico para cada nivel de prioridad para después darle los colores de acuerdo
+// a su respectiva clase.
 const obtenerTextoPrioridad = (valor) => {
   if (valor === "1") {
     return { texto: "Alta", id: "prioridadAlta" };
@@ -66,6 +72,8 @@ const obtenerTextoPrioridad = (valor) => {
 };
 
 // Actualizar la barra de progreso
+// He usado matemáticas básicas con arrays
+// para reflejar de forma dinámica cuantas tareas están completadas.
 const actualizarBarraProgreso = (tareas) => {
   if (!textoPorcentaje || !barFill) {
     return;
@@ -86,6 +94,8 @@ const actualizarBarraProgreso = (tareas) => {
 };
 
 // Pintar las tareas en pantalla
+// Lo he hecho con `` para poner dentro el html y añadir las clases de manera directa
+// para luego en el css darle los estilos
 const cargarYRenderizarTareas = () => {
   if (!contenedorTareas) {
     return;
@@ -101,12 +111,12 @@ const cargarYRenderizarTareas = () => {
     divTarea.classList.add("tarea");
 
     divTarea.innerHTML = `
-        <div class="tarea-header">
-            <h3 class="titulo-tarea ${tarea.completada ? "tarea-completada" : ""}">
+        <div class="tareaHeader">
+            <h3 class="tituloTarea ${tarea.completada ? "tareaCompletada" : ""}">
                 ${tarea.nombre}
             </h3>
-            <label class="checkbox-container">
-                <input type="checkbox" class="chk-completada" data-id="${index}" ${tarea.completada ? "checked" : ""}>
+            <label class="checkboxContainer">
+                <input type="checkbox" class="chkCompletada" data-id="${index}" ${tarea.completada ? "checked" : ""}>
                 Completada
             </label>
         </div>
@@ -122,14 +132,15 @@ const cargarYRenderizarTareas = () => {
     contenedorTareas.appendChild(divTarea);
   });
 
-  // Evento del Checkbox
-  document.querySelectorAll(".chk-completada").forEach((check) => {
+  // Evento del Checkbox para detectar cuando se haga click en el checkbox y esté o no completada para
+  // actualizar el localStorage
+  document.querySelectorAll(".chkCompletada").forEach((check) => {
     check.addEventListener("change", (e) => {
       const idx = e.target.getAttribute("data-id");
       const tareasActuales = obtenerTareas();
       tareasActuales[idx].completada = !tareasActuales[idx].completada;
       localStorage.setItem(
-        CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
+        claveAlmacenamientoLocalTareas,
         JSON.stringify(tareasActuales),
       );
       cargarYRenderizarTareas();
@@ -138,6 +149,7 @@ const cargarYRenderizarTareas = () => {
 };
 
 // Cargar la tarea en el formulario para editar
+// He utilizado el atributo "value" en un input oculto para saber el id exacto de la tarea
 const cargarTareaEnFormulario = (index) => {
   const tareas = obtenerTareas();
   const tarea = tareas[index];
@@ -178,10 +190,12 @@ if (contenedorTareas) {
     const id = e.target.getAttribute("data-id");
 
     // Si hacen clic en el botón de Editar
+    // He utilizado atributos de datos ("data-id") para vincular cada evento de la interfaz
+    // directamente con el índice correspondiente en la estructura de datos.
     if (e.target.classList.contains("botonEditar")) {
       cargarTareaEnFormulario(id);
     }
-
+    // Lo mismo con el botón de eliminar
     if (e.target.classList.contains("botonEliminar")) {
       const confirmar = confirm(
         "¿Estás seguro de que deseas eliminar esta tarea?",
@@ -195,14 +209,10 @@ if (contenedorTareas) {
 }
 
 // Guardar (crear o editar)
+
 if (formTareas) {
   formTareas.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    if (!formTareas.checkValidity()) {
-      formTareas.reportValidity();
-      return;
-    }
 
     const tareas = obtenerTareas();
     const id = document.querySelector("#idTarea").value;
@@ -222,7 +232,7 @@ if (formTareas) {
     }
 
     localStorage.setItem(
-      CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
+      claveAlmacenamientoLocalTareas,
       JSON.stringify(tareas),
     );
     cargarYRenderizarTareas();
@@ -234,9 +244,7 @@ if (formTareas) {
 /* Lógica de los gastos */
 
 const obtenerGastos = () => {
-  const datosGuardados = localStorage.getItem(
-    CLAVE_ALMACENAMIENTO_LOCAL_GASTOS,
-  );
+  const datosGuardados = localStorage.getItem(claveAlmacenamientoLocalGastos);
   if (datosGuardados) {
     return JSON.parse(datosGuardados);
   } else {
@@ -247,12 +255,14 @@ const obtenerGastos = () => {
 const actualizarTotalGastos = (gastos) => {
   if (!textoTotalGastos) return;
 
+  // Muestra formato con 2 decimales.
+  // He empleado el método "toFixed(2)" para asegurar la precisión numérica monetaria estándar.
   let total = 0;
   gastos.forEach((gasto) => {
     total += parseFloat(gasto.cantidad);
   });
 
-  textoTotalGastos.textContent = total.toFixed(2); // Muestra formato con 2 decimales
+  textoTotalGastos.textContent = total.toFixed(2);
 };
 
 const cargarYRenderizarGastos = () => {
@@ -298,10 +308,7 @@ const cargarGastoEnFormulario = (index) => {
 const borrarGasto = (index) => {
   const gastos = obtenerGastos();
   gastos.splice(index, 1);
-  localStorage.setItem(
-    CLAVE_ALMACENAMIENTO_LOCAL_GASTOS,
-    JSON.stringify(gastos),
-  );
+  localStorage.setItem(claveAlmacenamientoLocalGastos, JSON.stringify(gastos));
 };
 
 if (contenedorGastos) {
@@ -349,11 +356,6 @@ if (formGastos) {
   formGastos.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!formGastos.checkValidity()) {
-      formGastos.reportValidity();
-      return;
-    }
-
     const gastos = obtenerGastos();
     const id = document.querySelector("#idGasto").value;
 
@@ -372,7 +374,7 @@ if (formGastos) {
     }
 
     localStorage.setItem(
-      CLAVE_ALMACENAMIENTO_LOCAL_GASTOS,
+      claveAlmacenamientoLocalGastos,
       JSON.stringify(gastos),
     );
     cargarYRenderizarGastos();
@@ -384,9 +386,7 @@ if (formGastos) {
 /* Lógica de los planes */
 
 const obtenerPlanes = () => {
-  const datosGuardados = localStorage.getItem(
-    CLAVE_ALMACENAMIENTO_LOCAL_PLANES,
-  );
+  const datosGuardados = localStorage.getItem(claveAlmacenamientoLocalPlanes);
   if (datosGuardados) {
     return JSON.parse(datosGuardados);
   } else {
@@ -397,7 +397,8 @@ const obtenerPlanes = () => {
 const actualizarTotalPlanes = (planes) => {
   if (!textoTotalPlanes) return;
 
-  // Mostramos el número total de planes en lugar de sumar cantidades que no existen
+  // Muestro el número total de planes en lugar de sumar cantidades
+  // He empleado la propiedad ".length" del array para calcular de forma directa los elementos totales
   textoTotalPlanes.textContent = planes.length;
 };
 
@@ -442,10 +443,7 @@ const cargarPlanEnFormulario = (index) => {
 const borrarPlan = (index) => {
   const planes = obtenerPlanes();
   planes.splice(index, 1);
-  localStorage.setItem(
-    CLAVE_ALMACENAMIENTO_LOCAL_PLANES,
-    JSON.stringify(planes),
-  );
+  localStorage.setItem(claveAlmacenamientoLocalPlanes, JSON.stringify(planes));
 };
 
 if (contenedorPlanes) {
@@ -493,11 +491,6 @@ if (formPlanes) {
   formPlanes.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    if (!formPlanes.checkValidity()) {
-      formPlanes.reportValidity();
-      return;
-    }
-
     const planes = obtenerPlanes();
     const id = document.querySelector("#idPlan").value;
 
@@ -513,7 +506,7 @@ if (formPlanes) {
     }
 
     localStorage.setItem(
-      CLAVE_ALMACENAMIENTO_LOCAL_PLANES,
+      claveAlmacenamientoLocalPlanes,
       JSON.stringify(planes),
     );
     cargarYRenderizarPlanes();
@@ -522,6 +515,8 @@ if (formPlanes) {
   });
 }
 
+// Uso el reverse() para invertir el orden de las cosas y poner primero las mas recientes
+//  y slice() para mostrar solo hasta cierto número de cosas, cambia según necesidad
 const cargarHome = () => {
   if (contenedorPlanesHome) {
     const planes = obtenerPlanes();
@@ -534,7 +529,7 @@ const cargarHome = () => {
       .slice(0, 6)
       .forEach((plan) => {
         const div = document.createElement("div");
-        div.classList.add("plan-home");
+        div.classList.add("planHome");
         div.innerHTML = `<span>${plan.nombre}</span> <span>Fecha: ${plan.fecha}</span>`;
         contenedorPlanesHome.appendChild(div);
       });
@@ -551,7 +546,7 @@ const cargarHome = () => {
       .slice(0, 7)
       .forEach((gasto) => {
         const div = document.createElement("div");
-        div.classList.add("gasto-home");
+        div.classList.add("gastoHome");
         div.innerHTML = `<span>${gasto.nombre}</span> <span>${parseFloat(gasto.cantidad).toFixed(2)} €</span>`;
         contenedorGastosHome.appendChild(div);
       });
@@ -569,13 +564,13 @@ const cargarHome = () => {
       .forEach((tarea) => {
         const prioridadInfo = obtenerTextoPrioridad(tarea.prioridad);
         const div = document.createElement("div");
-        div.classList.add("tarea-home");
+        div.classList.add("tareaHome");
         div.innerHTML = `
-        <div class="tarea-home-header">
-            <h3 class="titulo-tarea ${tarea.completada ? "tarea-completada" : ""}">${tarea.nombre}</h3>
+        <div class="tareaHomeHeader">
+            <h3 class="tituloTarea ${tarea.completada ? "tareaCompletada" : ""}">${tarea.nombre}</h3>
             <span><strong>Fecha vencimiento:</strong> ${tarea.fecha}</span>
         </div>
-        <div class="tarea-home-footer">
+        <div class="tareaHomeFooter">
             <span><strong>Descripción:</strong> ${tarea.descripcion}</span>
             <span>Prioridad: <span id="${prioridadInfo.id}">${prioridadInfo.texto}</span></span>
         </div>
