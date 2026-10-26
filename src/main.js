@@ -1,18 +1,30 @@
-const modal = document.querySelector("#modalTarea");
+const modalTarea = document.querySelector("#modalTarea");
+const modalGastos = document.querySelector("#modalGastos");
 const btnAbrirFormTareas = document.querySelector("#btnAbrirFormTareas");
-const form = document.querySelector(".formularioCrearTareas");
-const btnCancelar = document.querySelector("#btnCancelar");
+const btnAbrirFormGastos = document.querySelector("#btnAbrirFormGastos");
+const formTareas = document.querySelector(".formularioCrearTareas");
+const formGastos = document.querySelector(".formularioCrearGastos");
+
+const btnCancelarTarea = document.querySelector("#btnCancelar");
+const btnCancelarGasto = document.querySelector("#btnCancelarGasto");
 
 const contenedorTareas = document.querySelector(".contenedor-tareas");
+const contenedorGastos = document.querySelector(".contenedor-gastos");
 
+const textoTotalGastos = document.querySelector(".progresoTareas h2 span");
 const textoPorcentaje = document.querySelector(".progresoTareas h2 span");
 const barFill = document.querySelector(".barFill");
 
-const STORAGE_KEY = "tareasLifeOS";
+const CLAVE_ALMACENAMIENTO_LOCAL_TAREAS = "tareasLifeOS";
+const CLAVE_ALMACENAMIENTO_LOCAL_GASTOS = "gastosLifeOS";
+
+/* Lógica de las tareas */
 
 // Función simple para leer las tareas de localStorage usando un if else
 const obtenerTareas = () => {
-  const datosGuardados = localStorage.getItem(STORAGE_KEY);
+  const datosGuardados = localStorage.getItem(
+    CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
+  );
   if (datosGuardados) {
     return JSON.parse(datosGuardados);
   } else {
@@ -23,7 +35,10 @@ const obtenerTareas = () => {
 const borrarTareas = (id) => {
   const tareas = obtenerTareas();
   tareas.splice(id, 1);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
+  localStorage.setItem(
+    CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
+    JSON.stringify(tareas),
+  );
 };
 
 // Función para asignar la prioridad para luego renderizarla bien con los colores y eso
@@ -59,6 +74,10 @@ const actualizarBarraProgreso = (tareas) => {
 
 // Pintar las tareas en pantalla
 const cargarYRenderizarTareas = () => {
+  if (!contenedorTareas) {
+    return;
+  }
+
   const tareas = obtenerTareas();
   actualizarBarraProgreso(tareas);
   contenedorTareas.innerHTML = "";
@@ -96,7 +115,10 @@ const cargarYRenderizarTareas = () => {
       const idx = e.target.getAttribute("data-id");
       const tareasActuales = obtenerTareas();
       tareasActuales[idx].completada = !tareasActuales[idx].completada;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tareasActuales));
+      localStorage.setItem(
+        CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
+        JSON.stringify(tareasActuales),
+      );
       cargarYRenderizarTareas();
     });
   });
@@ -113,72 +135,235 @@ const cargarTareaEnFormulario = (index) => {
   document.querySelector("#prioridad").value = tarea.prioridad;
   document.querySelector("#descripcion").value = tarea.descripcion;
 
-  modal.showModal();
+  modalTarea.showModal();
 };
 
-// Carga inicial para ver de primeras
-cargarYRenderizarTareas();
+// Inicializar tareas solo si existe el contenedor
+if (contenedorTareas) {
+  cargarYRenderizarTareas();
+}
 
-// Abrir modal para CREAR nueva tarea
-btnAbrirFormTareas.addEventListener("click", () => {
-  form.reset();
-  document.querySelector("#idTarea").value = "";
-  modal.showModal();
-});
+// Abrir modal para CREAR nueva tarea solo si existe
+if (btnAbrirFormTareas) {
+  btnAbrirFormTareas.addEventListener("click", () => {
+    formTareas.reset();
+    document.querySelector("#idTarea").value = "";
+    modalTarea.showModal();
+  });
+}
 
 // Cerrar modal
-btnCancelar.addEventListener("click", () => {
-  modal.close();
-  form.reset();
-});
+if (btnCancelarTarea) {
+  btnCancelarTarea.addEventListener("click", () => {
+    modalTarea.close();
+    formTareas.reset();
+  });
+}
 
-contenedorTareas.addEventListener("click", (e) => {
-  const id = e.target.getAttribute("data-id");
+if (contenedorTareas) {
+  contenedorTareas.addEventListener("click", (e) => {
+    const id = e.target.getAttribute("data-id");
 
-  // Si hacen clic en el botón de Editar
-  if (e.target.classList.contains("botonEditar")) {
-    cargarTareaEnFormulario(id);
-  }
-
-  if (e.target.classList.contains("botonEliminar")) {
-    const confirmar = confirm(
-      "¿Estás seguro de que deseas eliminar esta tarea?",
-    );
-    if (confirmar) {
-      borrarTareas(id);
-      cargarYRenderizarTareas();
+    // Si hacen clic en el botón de Editar
+    if (e.target.classList.contains("botonEditar")) {
+      cargarTareaEnFormulario(id);
     }
-  }
-});
+
+    if (e.target.classList.contains("botonEliminar")) {
+      const confirmar = confirm(
+        "¿Estás seguro de que deseas eliminar esta tarea?",
+      );
+      if (confirmar) {
+        borrarTareas(id);
+        cargarYRenderizarTareas();
+      }
+    }
+  });
+}
 
 // Guardar (crear o editar)
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+if (formTareas) {
+  formTareas.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
+    if (!formTareas.checkValidity()) {
+      formTareas.reportValidity();
+      return;
+    }
+
+    const tareas = obtenerTareas();
+    const id = document.querySelector("#idTarea").value;
+
+    const datosTarea = {
+      nombre: document.querySelector("#nombre").value.trim(),
+      fecha: document.querySelector("#fecha").value.trim(),
+      prioridad: document.querySelector("#prioridad").value,
+      descripcion: document.querySelector("#descripcion").value.trim(),
+      completada: id !== "" ? tareas[id].completada : false,
+    };
+
+    if (id !== "") {
+      tareas[id] = datosTarea;
+    } else {
+      tareas.push(datosTarea);
+    }
+
+    localStorage.setItem(
+      CLAVE_ALMACENAMIENTO_LOCAL_TAREAS,
+      JSON.stringify(tareas),
+    );
+    cargarYRenderizarTareas();
+    modalTarea.close();
+    formTareas.reset();
+  });
+}
+
+/* Lógica de los gastos */
+
+const obtenerGastos = () => {
+  const datosGuardados = localStorage.getItem(
+    CLAVE_ALMACENAMIENTO_LOCAL_GASTOS,
+  );
+  if (datosGuardados) {
+    return JSON.parse(datosGuardados);
+  } else {
+    return [];
+  }
+};
+
+const actualizarTotalGastos = (gastos) => {
+  if (!textoTotalGastos) return;
+
+  let total = 0;
+  gastos.forEach((gasto) => {
+    total += parseFloat(gasto.cantidad);
+  });
+
+  textoTotalGastos.textContent = total.toFixed(2); // Muestra formato con 2 decimales
+};
+
+const cargarYRenderizarGastos = () => {
+  if (!contenedorGastos) {
     return;
   }
+  const gastos = obtenerGastos();
+  actualizarTotalGastos(gastos);
+  contenedorGastos.innerHTML = "";
 
-  const tareas = obtenerTareas();
-  const id = document.querySelector("#idTarea").value;
+  gastos.forEach((gasto, index) => {
+    const divGasto = document.createElement("div");
+    divGasto.classList.add("gasto");
 
-  const datosTarea = {
-    nombre: document.querySelector("#nombre").value.trim(),
-    fecha: document.querySelector("#fecha").value.trim(),
-    prioridad: document.querySelector("#prioridad").value,
-    descripcion: document.querySelector("#descripcion").value.trim(),
-    completada: id !== "" ? tareas[id].completada : false,
-  };
+    divGasto.innerHTML = `
+        <div class="gastoHeader">
+            <h3 class="gastoTarea">${gasto.nombre}</h3>
+            <span><strong>${parseFloat(gasto.cantidad).toFixed(2)} €</strong></span>
+        </div>
+        <p>Fecha: ${gasto.fecha}</p>
+        <div class="botones">
+            <button class="botonEditar" data-id="${index}">Editar</button>
+            <button class="botonEliminar" data-id="${index}">Eliminar</button>
+        </div>
+    `;
 
-  if (id !== "") {
-    tareas[id] = datosTarea;
-  } else {
-    tareas.push(datosTarea);
-  }
+    contenedorGastos.appendChild(divGasto);
+  });
+};
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tareas));
-  cargarYRenderizarTareas();
-  modal.close();
-  form.reset();
-});
+const cargarGastoEnFormulario = (index) => {
+  const gastos = obtenerGastos();
+  const gasto = gastos[index];
+
+  document.querySelector("#idGasto").value = index;
+  document.querySelector("#nombreGasto").value = gasto.nombre;
+  document.querySelector("#fechaGasto").value = gasto.fecha;
+  document.querySelector("#cantidad").value = gasto.cantidad;
+
+  modalGastos.showModal();
+};
+
+const borrarGasto = (index) => {
+  const gastos = obtenerGastos();
+  gastos.splice(index, 1);
+  localStorage.setItem(
+    CLAVE_ALMACENAMIENTO_LOCAL_GASTOS,
+    JSON.stringify(gastos),
+  );
+};
+
+if (contenedorGastos) {
+  cargarYRenderizarGastos();
+}
+
+// Abrir modal para CREAR
+if (btnAbrirFormGastos) {
+  btnAbrirFormGastos.addEventListener("click", () => {
+    formGastos.reset();
+    document.querySelector("#idGasto").value = "";
+    modalGastos.showModal();
+  });
+}
+
+// Cerrar modal
+if (btnCancelarGasto) {
+  btnCancelarGasto.addEventListener("click", () => {
+    modalGastos.close();
+    formGastos.reset();
+  });
+}
+
+if (contenedorGastos) {
+  contenedorGastos.addEventListener("click", (e) => {
+    const id = e.target.getAttribute("data-id");
+
+    if (e.target.classList.contains("botonEditarGasto")) {
+      cargarGastoEnFormulario(id);
+    }
+
+    if (e.target.classList.contains("botonEliminarGasto")) {
+      const confirmar = confirm(
+        "¿Estás seguro de que deseas eliminar este gasto?",
+      );
+      if (confirmar) {
+        borrarGasto(id);
+        cargarYRenderizarGastos();
+      }
+    }
+  });
+}
+
+if (formGastos) {
+  formGastos.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!formGastos.checkValidity()) {
+      formGastos.reportValidity();
+      return;
+    }
+
+    const gastos = obtenerGastos();
+    const id = document.querySelector("#idGasto").value;
+
+    const datosGasto = {
+      nombre: document.querySelector("#nombreGasto").value.trim(),
+      fecha: document.querySelector("#fechaGasto").value.trim(),
+      cantidad: parseFloat(document.querySelector("#cantidad").value).toFixed(
+        2,
+      ),
+    };
+
+    if (id !== "") {
+      gastos[id] = datosGasto;
+    } else {
+      gastos.push(datosGasto);
+    }
+
+    localStorage.setItem(
+      CLAVE_ALMACENAMIENTO_LOCAL_GASTOS,
+      JSON.stringify(gastos),
+    );
+    cargarYRenderizarGastos();
+    modalGastos.close();
+    formGastos.reset();
+  });
+}

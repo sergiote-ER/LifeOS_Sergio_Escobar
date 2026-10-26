@@ -46,7 +46,45 @@
         </nav>
     </header>
     <main>
+        <div class="progresoTareas">
+            <h2><span>0</span>€ en total</h2>
+        </div>
+        <section>
+            <dialog id="modalGastos">
+                <section>
+                    <form action="" class="formularioCrearGastos">
+                        <input type="hidden" id="idGasto" name="idGasto" value="">
+                        <h2>Añadir gasto</h2>
+                        <div>
+                            <label for="nombreGasto">Nombre del gasto:</label>
+                            <input type="text" id="nombreGasto" name="nombreGasto" required>
+                        </div>
+                        <div>
+                            <label for="fechaGasto">Fecha en que se hizo el gasto:</label>
+                            <input type="date" id="fechaGasto" name="fechaGasto" required>
+                        </div>
+                        <div>
+                            <label for="cantidad">Cantidad:</label>
+                            <input type="number" id="cantidad" name="cantidad" step="0.01" required>
+                        </div>
+                        <div>
+                            <input type="submit" value="Añadir gasto" class="botones" />
+                        </div>
+                        <div>
+                            <input type="button" value="Cancelar" id="btnCancelarGasto">
+                        </div>
+                    </form>
+                </section>
+            </dialog>
+        </section>
 
+        <section>
+            <div class="contenedor-crear-gastos">
+                <h2>Gastos</h2>
+                <button id="btnAbrirFormGastos">+ Añadir gastos</button>
+            </div>
+            <div class="contenedor-gastos"></div>
+        </section>
     </main>
     <footer></footer>
 </body>
