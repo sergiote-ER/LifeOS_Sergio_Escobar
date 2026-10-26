@@ -18,6 +18,8 @@ const barFill = document.querySelector(".barFill");
 const CLAVE_ALMACENAMIENTO_LOCAL_TAREAS = "tareasLifeOS";
 const CLAVE_ALMACENAMIENTO_LOCAL_GASTOS = "gastosLifeOS";
 
+// Tuve que añadir un if else en todo para que si no existe, no intente hacer la función, porque me rompía todo al estar en distintos html y no funcionaba nada porque se rompía en todas partes
+
 /* Lógica de las tareas */
 
 // Función simple para leer las tareas de localStorage usando un if else
@@ -261,8 +263,8 @@ const cargarYRenderizarGastos = () => {
         </div>
         <p>Fecha: ${gasto.fecha}</p>
         <div class="botones">
-            <button class="botonEditar" data-id="${index}">Editar</button>
-            <button class="botonEliminar" data-id="${index}">Eliminar</button>
+            <button class="botonEditarGasto" data-id="${index}">Editar</button>
+            <button class="botonEliminarGasto" data-id="${index}">Eliminar</button>
         </div>
     `;
 

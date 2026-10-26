@@ -139,18 +139,6 @@ dialog {
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-/* #modalTarea,
-#modalGastos {
-  padding: 2rem;
-  border: none;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  width: 100%;
-  max-width: 450px;
-  background-color: #ffffff;
-  animation: fadeIn 0.3s ease-in-out;
-} */
-
 #modalTarea::backdrop,
 #modalGastos::backdrop {
   background-color: rgba(0, 0, 0, 0.5);
@@ -333,7 +321,7 @@ dialog {
 }
 
 .botonEditar,
-.botonEliminar {
+.botonEliminar, #btnCancelarGasto {
   padding: 9px;
   width: 100%;
   border: none;
@@ -344,8 +332,7 @@ dialog {
 }
 
 #btnAbrirFormTareas,
-#btnAbrirFormGastos,
-#btnCancelarGasto {
+#btnAbrirFormGastos {
   padding: 10px;
   width: 200px;
   border: none;
