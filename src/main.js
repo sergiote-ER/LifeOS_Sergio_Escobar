@@ -1,5 +1,5 @@
 // He centralizado la selección de todos los elementos del DOM aquí al inicio utilizando camelCase
-//  en todo porque se supone que todo se escribe con camelCase, si no, pues, creíá que sí
+// en todo porque se supone que todo se escribe con camelCase, si no, pues, creía que sí
 const modalTarea = document.querySelector("#modalTarea");
 const modalGastos = document.querySelector("#modalGastos");
 const modalPlanes = document.querySelector("#modalPlanes");
@@ -150,6 +150,8 @@ const cargarYRenderizarTareas = () => {
 
 // Cargar la tarea en el formulario para editar
 // He utilizado el atributo "value" en un input oculto para saber el id exacto de la tarea
+// Si el inout está vacío, añade una nueva con un .push
+// Si tiene un valor, edita y sobreescribe ese elemento en concreto
 const cargarTareaEnFormulario = (index) => {
   const tareas = obtenerTareas();
   const tarea = tareas[index];
@@ -256,7 +258,7 @@ const actualizarTotalGastos = (gastos) => {
   if (!textoTotalGastos) return;
 
   // Muestra formato con 2 decimales.
-  // He empleado el método "toFixed(2)" para asegurar la precisión numérica monetaria estándar.
+  // He empleado el método "toFixed(2)" para mostrar 2 decimales.
   let total = 0;
   gastos.forEach((gasto) => {
     total += parseFloat(gasto.cantidad);
@@ -543,7 +545,7 @@ const cargarHome = () => {
     // Uso reverse() para mostrar los gastos mas recientes primero
     gastos
       .reverse()
-      .slice(0, 7)
+      .slice(0, 5)
       .forEach((gasto) => {
         const div = document.createElement("div");
         div.classList.add("gastoHome");
